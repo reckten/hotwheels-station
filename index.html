@@ -17,10 +17,13 @@
 <meta name="twitter:description" content="Find a Hot Wheels lending station near you, or submit one to the community map.">
 <meta name="twitter:image" content="icons/icon-512.png">
 
-<meta name="theme-color" content="#0e7c7b">
+<meta name="theme-color" content="#10233d">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -46,16 +49,32 @@
     </nav>
   </div>
 </header>
+<div class="checker-stripe" aria-hidden="true"></div>
 
 <main id="main">
   <section class="hero">
-    <div class="container">
-      <span class="hero-badge">Fan-run &middot; Unofficial</span>
-      <h1>Find a Hot Wheels lending station near you.</h1>
-      <p>HotWheelsStations.com maps community &ldquo;take one, leave one&rdquo; boxes, hobby shop shelves, and other spots where collectors and kids swap Hot Wheels cars for free.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="stations.html">Browse Stations</a>
-        <a class="btn btn-outline" href="submit.html">Submit a Station</a>
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">Fan-run &middot; Unofficial</span>
+        <h1>Find a Hot Wheels lending station near you.</h1>
+        <p>HotWheelsStations.com maps community &ldquo;take one, leave one&rdquo; boxes, hobby shop shelves, and other spots where collectors and kids swap Hot Wheels cars for free.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="stations.html">Browse Stations</a>
+          <a class="btn btn-outline" href="submit.html">Submit a Station</a>
+        </div>
+      </div>
+      <div class="hero-graphic" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="105" r="88" fill="none" stroke="#e7ddca" stroke-width="1.5" stroke-dasharray="4 7" opacity="0.4"/>
+          <circle cx="100" cy="105" r="62" fill="none" stroke="#e8631e" stroke-width="1.5" stroke-dasharray="3 6" opacity="0.55"/>
+          <g transform="rotate(-8 100 100)">
+            <path d="M100 34 L138 60 L138 96 L100 146 L62 96 L62 60 Z" fill="#e8631e"/>
+            <rect x="62" y="59" width="76" height="4" fill="#10233d"/>
+            <rect x="73" y="66.5" width="54" height="8.5" rx="4.25" fill="#f7f1e6"/>
+            <rect x="73" y="79" width="54" height="8.5" rx="4.25" fill="#f7f1e6"/>
+            <rect x="73" y="91.5" width="54" height="8.5" rx="4.25" fill="#f7f1e6"/>
+          </g>
+        </svg>
       </div>
     </div>
   </section>

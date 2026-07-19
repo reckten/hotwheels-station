@@ -1,6 +1,6 @@
 // Minimal offline shell caching. Bump CACHE_NAME on any precached-file change
 // to force clients to pick up the new version.
-var CACHE_NAME = 'hws-cache-v1';
+var CACHE_NAME = 'hws-cache-v2';
 
 var PRECACHE_URLS = [
   './',
