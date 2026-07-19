@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit a Station — HotWheelsStations.com</title>
+<meta name="description" content="Know a Hot Wheels lending station that isn't listed? Submit it to the community map.">
+<link rel="canonical" href="https://hotwheelsstations.com/submit.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Submit a Hot Wheels Station">
+<meta property="og:description" content="Know a spot that isn't listed? Add it to the community map.">
+<meta property="og:image" content="icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+
+<meta name="theme-color" content="#0e7c7b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container nav-bar">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="icons/icon.svg" alt="" width="34" height="34">
+      <span>
+        HotWheelsStations
+        <span class="brand-name-sub">Community locator</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="nav-links" id="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="stations.html">Stations</a>
+      <a href="submit.html" aria-current="page">Submit a Station</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <h1>Submit a station</h1>
+        <p>Found a Hot Wheels take-one-leave-one box, shelf, or bin that isn't listed yet? Tell us about it below.</p>
+      </div>
+
+      <div class="form-card">
+        <p class="form-note">
+          <strong>How review works:</strong> Submissions aren't connected to a live database yet. For now, this form validates your entry and prepares an email you can send us directly. A team member reviews each submission before it's added to the public list — that keeps the map accurate and spam-free.
+        </p>
+
+        <div class="form-success" id="form-success" role="status">
+          Thanks! Your station details are ready. Please send them using the email link below so we can review and add it.
+        </div>
+
+        <form id="submit-form" novalidate>
+          <div class="form-grid">
+            <div class="field" data-field="stationName">
+              <label for="stationName">Station name <span class="required-mark">*</span></label>
+              <input type="text" id="stationName" name="stationName" required>
+              <span class="field-error">Please enter a name for the station.</span>
+            </div>
+
+            <div class="field" data-field="city">
+              <label for="city">City <span class="required-mark">*</span></label>
+              <input type="text" id="city" name="city" required>
+              <span class="field-error">Please enter a city.</span>
+            </div>
+
+            <div class="field" data-field="state">
+              <label for="state">State / region <span class="required-mark">*</span></label>
+              <input type="text" id="state" name="state" placeholder="e.g. TX" required>
+              <span class="field-error">Please enter a state or region.</span>
+            </div>
+
+            <div class="field" data-field="address">
+              <label for="address">Address or location description <span class="required-mark">*</span></label>
+              <input type="text" id="address" name="address" placeholder="Street address, or a description like &quot;behind the front counter&quot;" required>
+              <span class="field-error">Please describe where the station is.</span>
+            </div>
+
+            <div class="field" data-field="stationType">
+              <label for="stationType">Station type <span class="required-mark">*</span></label>
+              <select id="stationType" name="stationType" required>
+                <option value="">Choose one&hellip;</option>
+                <option>Take-One-Leave-One Box</option>
+                <option>Hobby Shop Shelf</option>
+                <option>Library Kids Corner</option>
+                <option>Community Center Bin</option>
+                <option>Barbershop Waiting Area</option>
+                <option>Other</option>
+              </select>
+              <span class="field-error">Please choose a station type.</span>
+            </div>
+
+            <div class="field" data-field="hours">
+              <label for="hours">Hours (optional)</label>
+              <input type="text" id="hours" name="hours" placeholder="e.g. Mon–Sat 10am–6pm">
+            </div>
+
+            <div class="field" data-field="description">
+              <label for="description">Description / notes <span class="required-mark">*</span></label>
+              <textarea id="description" name="description" rows="4" required></textarea>
+              <span class="field-error">Please add a short description.</span>
+            </div>
+
+            <div class="field" data-field="submitterEmail">
+              <label for="submitterEmail">Your email (optional, in case we have questions)</label>
+              <input type="email" id="submitterEmail" name="submitterEmail">
+              <span class="field-error">Please enter a valid email address.</span>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Prepare submission</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="color:#fff;">
+          <img class="brand-mark" src="icons/icon.svg" alt="" width="28" height="28">
+          <span>HotWheelsStations</span>
+        </div>
+        <p style="margin-top:0.6rem; max-width:32ch;">A free, community-built map of Hot Wheels lending stations.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="stations.html">Stations</a>
+        <a href="submit.html">Submit a Station</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+    <p class="footer-disclaimer">&copy; <span data-current-year>2026</span> HotWheelsStations.com — an unofficial fan project, not affiliated with Mattel, Inc. Hot Wheels&reg; and related marks are trademarks of Mattel.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/submit.js"></script>
+</body>
+</html>
