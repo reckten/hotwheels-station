@@ -10,7 +10,7 @@
   }
 
   function renderNotFound() {
-    document.title = 'Station Not Found — HotWheelsStations.com';
+    document.title = 'Station Not Found — OrangeTrackMap';
     container.innerHTML =
       '<div class="empty-state">' +
         '<h3>Station not found</h3>' +
@@ -20,7 +20,7 @@
   }
 
   function renderStation(station) {
-    document.title = station.name + ' — HotWheelsStations.com';
+    document.title = station.name + ' — OrangeTrackMap';
 
     container.innerHTML =
       '<div class="detail-header">' +
@@ -36,7 +36,8 @@
           '<div><dt>Type</dt><dd>' + escapeHtml(station.type) + '</dd></div>' +
           '<div><dt>Last verified</dt><dd>' + escapeHtml(station.lastVerified || 'Unknown') + '</dd></div>' +
         '</dl>' +
-        '<p class="report-note">Something off about this listing? <a href="mailto:help@4delta.com?subject=Station%20report%3A%20' + encodeURIComponent(station.name) + '">Report an issue</a> and we\'ll take a look.</p>' +
+        (station.source ? '<p class="source-note">Source: <a href="' + escapeHtml(station.source) + '" target="_blank" rel="noopener">' + escapeHtml(station.source) + '</a></p>' : '') +
+        '<p class="report-note">Something off about this listing? <a href="submit.html">Let us know</a> and we\'ll take a look.</p>' +
       '</div>';
   }
 
