@@ -1,6 +1,6 @@
 {
-  "name": "HotWheelsStations — Community Locator",
-  "short_name": "HW Stations",
+  "name": "OrangeTrackMap — Community Locator",
+  "short_name": "OrangeTrackMap",
   "description": "Find and submit community Hot Wheels lending stations. Unofficial fan project, not affiliated with Mattel.",
   "start_url": "./index.html",
   "scope": "./",

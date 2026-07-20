@@ -1,6 +1,6 @@
 // Minimal offline shell caching. Bump CACHE_NAME on any precached-file change
 // to force clients to pick up the new version.
-var CACHE_NAME = 'hws-cache-v2';
+var CACHE_NAME = 'otm-cache-v2';
 
 var PRECACHE_URLS = [
   './',
@@ -18,6 +18,7 @@ var PRECACHE_URLS = [
   './data/stations.json',
   './manifest.json',
   './icons/icon.svg',
+  './icons/logo.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'

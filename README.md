@@ -1,4 +1,4 @@
-# HotWheelsStations.com
+# OrangeTrackMap
 
 A free, community-run locator for Hot Wheels "take one, leave one" boxes and other
 informal lending stations. Static site, mobile-first, installable as a PWA.
@@ -14,7 +14,7 @@ sponsored by Mattel, Inc.** See [about.html](about.html) for the full disclaimer
 - `submit.html` — submission form (validates client-side, hands off via `mailto:`
   since there's no backend yet)
 - `about.html` — about, disclaimer, and support placeholder
-- `data/stations.json` — mock station data (clearly labeled as sample data)
+- `data/stations.json` — real, sourced station data compiled from news coverage and public records (each entry has a `source` URL; not yet physically verified)
 - `manifest.json`, `service-worker.js`, `icons/` — PWA install + basic offline support
 - `css/style.css`, `js/*.js` — plain CSS and vanilla JS, no build step, no framework
 
@@ -52,7 +52,7 @@ running it through Jekyll.
 ### Using a custom domain later
 
 1. Add a `CNAME` file at the repo root containing just your domain
-   (e.g. `hotwheelsstations.com`).
+   (e.g. `orangetrackmap.com`).
 2. Point your domain's DNS at GitHub Pages (an `ALIAS`/`ANAME` or `A` records to
    GitHub's IPs for an apex domain, or a `CNAME` record for a subdomain).
 3. Set the custom domain in **Settings → Pages** and enable "Enforce HTTPS" once
@@ -62,23 +62,27 @@ running it through Jekyll.
 
 ## How station submissions are handled today
 
-There's no backend yet. The `/submit` form validates input in the browser, then
-builds a pre-filled `mailto:` link so the submitter can email the details for
-manual review. This is the placeholder moderation workflow for v1:
+There's no backend yet, and no public contact email configured yet either. The
+`/submit` form validates input in the browser, then shows the submitter a copy
+of their details to hold onto (with a "Copy details" button) instead of a
+`mailto:` link. Once a contact channel exists, swap the copy-to-clipboard step
+in `js/submit.js` back to a `mailto:` link or a real form backend. This is the
+placeholder moderation workflow for v1:
 
-1. Someone submits a station via the form → sends an email.
-2. A maintainer reviews it for accuracy/appropriateness.
-3. The maintainer manually adds an approved entry to `data/stations.json` and
-   pushes the change (or opens a PR).
+1. Someone fills out the form and copies their submission details.
+2. They send it to a maintainer once a contact channel is published (see the
+   About page).
+3. A maintainer reviews it for accuracy/appropriateness and manually adds an
+   approved entry to `data/stations.json`, then pushes the change (or opens a PR).
 
 ## Upgrading later (by design, not yet built)
 
 The site is structured so these upgrades don't require a rewrite:
 
-- **Real submissions + moderation queue**: swap the `mailto:` stub in `js/submit.js`
-  for a POST to a form backend (e.g. Formspree, a Cloudflare Worker, or a small
-  serverless function) that writes to a moderation queue instead of `stations.json`
-  directly.
+- **Real submissions + moderation queue**: swap the copy-to-clipboard stub in
+  `js/submit.js` for a `mailto:` link (once a contact email exists) or a POST to
+  a form backend (e.g. Formspree, a Cloudflare Worker, or a small serverless
+  function) that writes to a moderation queue instead of `stations.json` directly.
 - **Database**: replace the static `fetch('data/stations.json')` calls in
   `js/stations.js` and `js/station-detail.js` with calls to a real API — the
   rendering code already expects the same `{ stations: [...] }` shape.
@@ -97,6 +101,7 @@ The site is structured so these upgrades don't require a rewrite:
 
 ## Brand & trademark note
 
-The visual identity (teal/amber map-pin mark) is original to this project and does
-not use Mattel's Hot Wheels logo, flame trade dress, or other official assets.
-Hot Wheels® is a registered trademark of Mattel, Inc.
+The visual identity (an orange "loop track" mark standing in for the O in
+OrangeTrackMap, paired with navy) is original to this project and does not use
+Mattel's Hot Wheels logo, flame trade dress, or other official assets. Hot Wheels®
+is a registered trademark of Mattel, Inc.

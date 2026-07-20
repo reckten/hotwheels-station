@@ -1,4 +1,4 @@
-/* HotWheelsStations.com — shared stylesheet */
+/* OrangeTrackMap — shared stylesheet */
 
 :root {
   --color-navy-900: #10233d;
@@ -118,11 +118,8 @@ p { margin: 0 0 1em; }
 
 .brand {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  letter-spacing: 0.02em;
+  flex-direction: column;
+  gap: 0.15rem;
   color: var(--color-navy-900);
 }
 
@@ -130,10 +127,16 @@ p { margin: 0 0 1em; }
   text-decoration: none;
 }
 
-.brand-mark {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
+.wordmark {
+  width: 130px;
+  height: auto;
+  display: block;
+}
+
+@media (min-width: 400px) {
+  .wordmark {
+    width: 155px;
+  }
 }
 
 .brand-name-sub {
@@ -144,6 +147,7 @@ p { margin: 0 0 1em; }
   letter-spacing: 0.12em;
   color: var(--color-orange-700);
   text-transform: uppercase;
+  padding-left: 0.15rem;
 }
 
 .nav-toggle {
@@ -323,9 +327,9 @@ p { margin: 0 0 1em; }
     justify-content: center;
   }
 
-  .hero-graphic svg {
+  .hero-logo-graphic {
     width: 100%;
-    max-width: 280px;
+    max-width: 340px;
     height: auto;
   }
 }
@@ -589,6 +593,16 @@ textarea:focus-visible {
   font-weight: 700;
 }
 
+.source-note {
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+  margin-top: 1rem;
+}
+
+.source-note a {
+  word-break: break-all;
+}
+
 .report-note {
   font-size: 0.9rem;
   color: var(--color-ink-soft);
@@ -656,6 +670,19 @@ textarea:focus-visible {
 
 .form-success.is-visible {
   display: block;
+}
+
+.submission-summary {
+  background: var(--color-surface);
+  border: 1px solid var(--color-success-text);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  margin: 0.85rem 0;
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 /* About */

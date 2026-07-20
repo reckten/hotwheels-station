@@ -1,5 +1,6 @@
-// Submit page: client-side validation only. No backend yet — on success we build
-// a mailto: link so the submission can be sent for manual review.
+// Submit page: client-side validation only. No backend yet, and no public
+// contact email configured yet — on success we show the submission as
+// copyable text instead of a mailto: link.
 (function () {
   var form = document.getElementById('submit-form');
   if (!form) return;
@@ -33,9 +34,8 @@
     return isValid;
   }
 
-  function buildMailtoLink(data) {
-    var subject = 'New station submission: ' + data.stationName;
-    var bodyLines = [
+  function buildSummaryText(data) {
+    var lines = [
       'Station name: ' + data.stationName,
       'City: ' + data.city,
       'State/region: ' + data.state,
@@ -45,8 +45,7 @@
       'Description: ' + data.description,
       'Submitter email: ' + (data.submitterEmail || 'Not provided')
     ];
-    var body = bodyLines.join('\n');
-    return 'mailto:help@4delta.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    return lines.join('\n');
   }
 
   form.addEventListener('submit', function (event) {
@@ -70,10 +69,33 @@
       submitterEmail: form.elements.submitterEmail.value.trim()
     };
 
-    var mailtoLink = buildMailtoLink(data);
+    var summary = buildSummaryText(data);
     successBox.innerHTML =
-      'Thanks! Your station details are ready. <a href="' + mailtoLink + '">Click here to send it to us by email</a> so we can review and add it to the map.';
+      'Thanks! We don\'t have a public contact email set up yet, so copy the details below and hold onto them — check the <a href="about.html">About page</a> for updates on where to send submissions.' +
+      '<pre class="submission-summary"></pre>' +
+      '<button type="button" class="btn btn-outline" id="copy-summary-btn">Copy details</button>';
+    successBox.querySelector('.submission-summary').textContent = summary;
     successBox.classList.add('is-visible');
     successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    var copyBtn = document.getElementById('copy-summary-btn');
+    copyBtn.addEventListener('click', function () {
+      var done = function () {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(function () { copyBtn.textContent = 'Copy details'; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(done).catch(function () {});
+      } else {
+        var range = document.createRange();
+        range.selectNodeContents(successBox.querySelector('.submission-summary'));
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        document.execCommand('copy');
+        selection.removeAllRanges();
+        done();
+      }
+    });
   });
 })();
